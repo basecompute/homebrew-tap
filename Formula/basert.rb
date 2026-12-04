@@ -3,7 +3,7 @@
 class Basert < Formula
   desc "Fast local LLM inference on Apple Silicon, NVIDIA GB10 and AMD Strix"
   homepage "https://docs.basecompute.co"
-  version "0.5.8"
+  version "0.5.9"
   # The basert CLI launcher is Apache-2.0; the engine binaries it drives are
   # under the proprietary BaseRT Engine license shipped in the bundle.
   license :cannot_represent
@@ -16,19 +16,19 @@ class Basert < Formula
     depends_on arch: :arm64
     depends_on macos: :sequoia
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.5.8/basert-engine-macos-arm64-0.5.8.tar.gz"
-      sha256 "487c64e40ba018686e1d48f0c7e3066500322397b14fb76e525e0ab9e9f3b9a5"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.5.9/basert-engine-macos-arm64-0.5.9.tar.gz"
+      sha256 "8178c57234b55c7dd712479e5af25d7fc93e86bcec4c8fe843412ee9821c377b"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.5.8/basert-engine-linux-arm64-cuda-0.5.8.tar.gz"
-      sha256 "91618adb25fdbbe8fe558231fe0e4924ca46f61998ce195ba6fc4b764161add8"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.5.9/basert-engine-linux-arm64-cuda-0.5.9.tar.gz"
+      sha256 "6ac0ff8272b5a263d013bdcf81ee4e27cf9d0c6815fb42fec493fcd5437ad439"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.5.8/basert-engine-linux-x64-rocm-0.5.8.tar.gz"
-      sha256 "1c3a30722f0a53f83eac1a8abe5969a9b0fb397f53e87e6da01722d38233bc99"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.5.9/basert-engine-linux-x64-rocm-0.5.9.tar.gz"
+      sha256 "30c0263c556d2f551e3dc3c006d296f9ea90e4e449cafe3ab243b1f2647cd63f"
     end
   end
 
