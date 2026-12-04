@@ -12,19 +12,19 @@ class Superfluid < Formula
     depends_on arch: :arm64
     depends_on macos: :sequoia
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/superfluid/releases/download/v0.2.5/superfluid-aarch64-apple-darwin.tar.gz"
-      sha256 "db5735118f341fece7fee288e414c71e140d915d9d2e88c2ba0ad92614694b57"
+      url "https://github.com/basecompute/superfluid/releases/download/v0.2.6/superfluid-aarch64-apple-darwin.tar.gz"
+      sha256 "c113e81bfc718adaba14879be0dbb035fcf7265e26e487afb2b808a83c2e9882"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/basecompute/superfluid/releases/download/v0.2.5/superfluid-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "3015d9844fbb62b78b8caf651fc1169213198b7eece92d983fc2cb2ce11bfa02"
+      url "https://github.com/basecompute/superfluid/releases/download/v0.2.6/superfluid-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5029fe061be3a042693c3b78972be6e3a608947801267a797389e5da14cb05b9"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/superfluid/releases/download/v0.2.5/superfluid-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "859de85f975467cd3959911cfc92e0b77dbf47be8e2554ee0b54529d7cd7a037"
+      url "https://github.com/basecompute/superfluid/releases/download/v0.2.6/superfluid-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "22ffecf0e82824d4579234de29395a2d4f41ca17b273adb41cc58e2224e9b12d"
     end
   end
 
