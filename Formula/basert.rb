@@ -3,7 +3,7 @@
 class Basert < Formula
   desc "Fast local LLM inference on Apple Silicon, NVIDIA GB10 and AMD Strix"
   homepage "https://docs.basecompute.co"
-  version "0.6.0"
+  version "0.6.1"
   # The basert CLI launcher is Apache-2.0; the engine binaries it drives are
   # under the proprietary BaseRT Engine license shipped in the bundle.
   license :cannot_represent
@@ -16,19 +16,19 @@ class Basert < Formula
     depends_on arch: :arm64
     depends_on macos: :sequoia
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.6.0/basert-engine-macos-arm64-0.6.0.tar.gz"
-      sha256 "cc028229d9bc9d4c5df6dc4bbdb5d39c06d0e14519d6f75953c7a634a3238280"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.6.1/basert-engine-macos-arm64-0.6.1.tar.gz"
+      sha256 "6c5bbdc6f8a9d3c194229bd41fb7a03c0bef973fc45a690d9c9195c39737ecab"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.6.0/basert-engine-linux-arm64-cuda-0.6.0.tar.gz"
-      sha256 "1f6b4255f84c557bec064ab835bd3848f484b4ae1bc6f01b0dd87c6a3877f322"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.6.1/basert-engine-linux-arm64-cuda-0.6.1.tar.gz"
+      sha256 "372b2da6f25079f60200225e72e313fc9ca4881d9c7b3d4ee7cdfbdeeff37f9d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/basecompute/baseRT/releases/download/v0.6.0/basert-engine-linux-x64-rocm-0.6.0.tar.gz"
-      sha256 "7da71b35590b9d2f69f7283851c740b079e94151dd4f3c3ecd972f6dac539ec1"
+      url "https://github.com/basecompute/baseRT/releases/download/v0.6.1/basert-engine-linux-x64-rocm-0.6.1.tar.gz"
+      sha256 "8b5c5f2597719fa4ffc8bda572017d029f3d59f8d07ce2a6e6c8c4bcedb5a8ee"
     end
   end
 
@@ -55,9 +55,9 @@ class Basert < Formula
       else
         <<~EOS
           The Linux x86-64 engine runs on AMD Strix Halo (gfx1151) and Strix Point
-          (gfx1150) GPUs and needs the ROCm 10 runtime in /opt/rocm/core-10.0:
-            sudo apt install amdrocm-blas10.0-gfx1151   # Strix Halo
-            sudo apt install amdrocm-blas10.0-gfx1150   # Strix Point
+          (gfx1150) GPUs. It carries the ROCm 10 runtime it was built with, so
+          the machine needs only the amdgpu kernel driver, and access to
+          /dev/kfd (the render group, where the desktop session does not grant it).
         EOS
       end
     end
